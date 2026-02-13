@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffdde1);
+        font-family: 'Segoe UI', cursive;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 50px;
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 30px rgba(255, 0, 100, 0.4);
+        position: relative;
+        max-width: 600px;
+    }
+
+    h1 {
+        color: #d63384;
+        font-size: 2.5em;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        background-color: #ff1e56;
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: #6c757d;
+        color: white;
+        position: absolute;
+    }
+
+    #loveMessage {
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #b30059;
+        display: none;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255, 0, 100, 0.5);
+        animation: float 5s linear infinite;
+        font-size: 20px;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😢</button>
+
+    <p id="loveMessage">
+        Puchkuuu 💕<br><br>
+        From the very first moment you became a part of my life, everything started feeling different — softer, brighter, and more meaningful. You are not just someone I love; you are my safe place, my happiness, and the most beautiful chapter of my story.  
+
+        Your smile melts every worry away, your voice calms my chaos, and your presence makes even ordinary days feel magical. I find comfort in your words, strength in your support, and endless joy in your love.  
+
+        I promise to stand beside you in every storm, to celebrate every little victory with you, to laugh with you, grow with you, and build countless memories together. I want to hold your hand through every season of life and remind you every single day how deeply you are loved.  
+
+        You are my today, my tomorrow, and my forever.  
+        You are my heart’s favorite person.  
+        You are my everything, my Puchkuuu ❤️
+    </p>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const loveMessage = document.getElementById("loveMessage");
+
+    const texts = [
+        "Think Again 😜",
+        "Wrong Option 😏",
+        "Are You Sure? 😅",
+        "Try Yes Instead 😉",
+        "Nope Nope Nope 😂"
+    ];
+
+    noBtn.addEventListener("mouseover", function() {
+        const container = document.querySelector(".container");
+        const containerRect = container.getBoundingClientRect();
+
+        const randomX = Math.random() * (containerRect.width - 120);
+        const randomY = Math.random() * (containerRect.height - 50);
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+
+        const randomText = texts[Math.floor(Math.random() * texts.length)];
+        noBtn.innerText = randomText;
+    });
+
+    yesBtn.addEventListener("click", function() {
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        loveMessage.style.display = "block";
+    });
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
